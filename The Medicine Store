@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Medicine Store | Wakefield, MA</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #0056b3; /* Medical Blue */
+            --secondary-color: #00a8e8; /* Lighter Blue */
+            --accent-color: #e6f2ff; /* Very Light Blue background */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --cta-color: #d9534f; /* Alert/Action Red */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #004494;
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* Header & Nav */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 86, 179, 0.8), rgba(0, 86, 179, 0.8)), url('https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        /* Why Choose Us (Grid) */
+        .features {
+            padding: 60px 0;
+            background-color: var(--accent-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Services List */
+        .services-list {
+            padding: 60px 0;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-item {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 20px;
+        }
+
+        .service-item h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        /* About Section */
+        .about {
+            padding: 60px 0;
+            background-color: var(--accent-color);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 60px 0;
+        }
+
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .accordion-content {
+            padding: 0 15px 15px 15px;
+            display: none;
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 60px 0;
+            background-color: #333;
+            color: var(--white);
+        }
+
+        .contact h2 {
+            color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .info-box, .hours-box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .contact-link {
+            color: #4da6ff;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px;
+                box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">THE MEDICINE STORE</div>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:7812463527" class="btn btn-primary" style="padding: 8px 15px;">Call Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Your Trusted Family Pharmacy Since 1988</h1>
+            <p>More than just prescriptions—we deliver personalized care, medical supplies, and peace of mind to the Wakefield community.</p>
+            <p><strong>Located at 409 Lowell St, Wakefield, MA</strong></p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Refill Prescriptions</a>
+                <a href="#contact" class="btn btn-secondary">Contact Our Pharmacy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <div class="container">
+            <h2>Care That Goes Beyond the Prescription.</h2>
+            <p>For over 35 years, The Medicine Store has served Wakefield with a simple belief: getting well should feel like coming home. We are an independent, family-owned pharmacy dedicated to treating every customer like a neighbor, not a number. From adherence packaging to home delivery, we are here to make your health journey easier.</p>
+        </div>
+    </section>
+
+    <!-- Features / Why Choose Us -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>✔ Established Trust</h3>
+                    <p>Family-owned and operated since 1988. We know our community, and we know your health needs.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✔ Simplified Meds</h3>
+                    <p>We specialize in Medicine-on-Time® adherence packaging to ensure you never miss a dose.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✔ Medical Equipment</h3>
+                    <p>We stock a full range of surgical supplies, walkers, wheelchairs, and orthopedic supports.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✔ Free Delivery</h3>
+                    <p>Can’t make it to the store? We bring your medications directly to your doorstep.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#services" class="btn btn-primary">View All Services →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-list" id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-container">
+                <!-- Left Column -->
+                <div>
+                    <div class="service-item">
+                        <h3>Prescription Management</h3>
+                        <p>Fast, accurate dispensing with easy transfer options. We accept most major insurance plans and handle the paperwork for you.</p>
+                    </div>
+                    <br>
+                    <div class="service-item">
+                        <h3>Adherence Packaging</h3>
+                        <p>Struggling with multiple pills? Our custom blister packaging organizes meds by time/date, making it easier for seniors and caregivers.</p>
+                    </div>
+                    <br>
+                    <div class="service-item">
+                        <h3>Immunizations</h3>
+                        <p>Protect yourself and your family with flu shots and essential vaccines right here—no long hospital waits.</p>
+                    </div>
+                </div>
+                <!-- Right Column -->
+                <div>
+                    <div class="service-item">
+                        <h3>Durable Medical Equipment (DME)</h3>
+                        <p>We are your local source for home health aids, including Wheelchairs, Walkers, Surgical Stockings (Jobst), and Bathroom Safety Aids.</p>
+                    </div>
+                    <br>
+                    <div class="service-item">
+                        <h3>Cards & Gifts</h3>
+                        <p>Browse our curated selection of greeting cards, seasonal gifts, and unique items while you wait.</p>
+                    </div>
+                    <br>
+                    <div class="service-item">
+                        <h3>Free Home Delivery</h3>
+                        <p>Reliable delivery services to Wakefield and surrounding areas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container about-content">
+            <h2>Our Story</h2>
+            <p>At The Medicine Store, our mission is simple: make healthcare personal again. Founded in 1988, we have proudly supported the Wakefield community for over three decades.</p>
+            <p>While big chains focus on speed, we focus on you. We understand that managing health can be complex, especially for families and seniors. That’s why we don't just dispense pills—we provide guidance, answer difficult questions, and offer solutions.</p>
+            <br>
+            <h3>Meet the Team</h3>
+            <p>Led by <strong>Michael Carpine, R.Ph</strong>, our team is dedicated to providing the highest standard of pharmaceutical care with the warmth of a small-town neighbor.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>Common Questions</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Do you accept my insurance? <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>We accept most major insurance plans, including Medicare Part D and MassHealth. Call us to confirm your specific coverage.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">How do I transfer my prescription? <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>It's easy. Just give us a call or bring in your current pill bottle. We handle the call to your doctor or old pharmacy.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Do you offer delivery? <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>Yes! We offer local delivery for prescriptions and medical supplies. Contact us to see if your address is in our delivery zone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p>We are here to answer your questions and help you manage your health.</p>
+            
+            <div class="contact-grid">
+                <div class="info-box">
+                    <h3>Contact Info</h3>
+                    <p>📍 <strong>Address:</strong><br>409 Lowell St, Wakefield, MA 01880</p>
+                    <br>
+                    <p>📞 <strong>Phone:</strong> <a href="tel:7812463527" class="contact-link">781-246-3527</a></p>
+                    <p>📠 <strong>Fax:</strong> 781-246-8542</p>
+                    <p>📧 <strong>Email:</strong> <a href="mailto:carpinem@comcast.net" class="contact-link">carpinem@comcast.net</a></p>
+                    <br>
+                    <a href="https://maps.google.com/?q=409+Lowell+St,+Wakefield,+MA+01880" target="_blank" class="btn btn-secondary">Get Directions</a>
+                </div>
+
+                <div class="hours-box">
+                    <h3>Store Hours</h3>
+                    <p><strong>Mon–Fri:</strong> 9:00 AM – 6:00 PM</p>
+                    <p><strong>Sat:</strong> 9:00 AM – 2:00 PM</p>
+                    <p><strong>Sun:</strong> Closed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 The Medicine Store. All Rights Reserved.</p>
+            <p>Your trusted local pharmacy serving Wakefield since 1988.</p>
+            <p style="margin-top: 10px;">
+                <a href="#home" style="color: #aaa; text-decoration: none;">Home</a> | 
+                <a href="#services" style="color: #aaa; text-decoration: none;">Services</a> | 
+                <a href="#contact" style="color: #aaa; text-decoration: none;">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // FAQ Accordion Logic
+        const accordions = document.getElementsByClassName("accordion-header");
+        for (let i = 0; i < accordions.length; i++) {
+            accordions[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                const content = this.nextElementSibling;
+                if (content.style.display === "block") {
+                    content.style.display = "none";
+                    this.querySelector('span').innerText = "+";
+                } else {
+                    content.style.display = "block";
+                    this.querySelector('span').innerText = "-";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
